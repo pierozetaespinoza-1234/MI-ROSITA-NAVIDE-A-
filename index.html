@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Rosita ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #a90925;
+  --dark: #280510;
+  --gold: #f5d58c;
+  --white: #fffaf5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  font-family: Poppins, sans-serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #b52b42 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 80%, #68091e 0%, transparent 45%),
+    linear-gradient(145deg, #21030b, #700b20 50%, #26040e);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#ffd98a 1px, transparent 1px);
+  background-size: 55px 55px, 83px 83px;
+  background-position: 0 0, 30px 20px;
+  animation: stars 35s linear infinite;
+}
+
+@keyframes stars {
+  to { background-position: 200px 300px, -150px 200px; }
+}
+
+/* LUCES NAVIDEÑAS */
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55px;
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid #d6b77b;
+  border-radius: 50% 50% 0 0;
+  z-index: 3;
+}
+
+.bulb {
+  width: 12px;
+  height: 17px;
+  margin-top: 12px;
+  border-radius: 50% 50% 45% 45%;
+  background: #fff4d0;
+  box-shadow: 0 0 12px #fff, 0 0 25px #ffe0a0;
+  animation: blink 1.2s infinite alternate;
+}
+
+.bulb:nth-child(3n) {
+  background: #ff304f;
+  box-shadow: 0 0 15px #ff304f;
+  animation-delay: .5s;
+}
+
+.bulb:nth-child(2n) {
+  animation-delay: .9s;
+}
+
+@keyframes blink {
+  from { opacity: .45; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+/* ENCABEZADO */
+
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 95px 18px 25px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  animation: fade 2s ease;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  color: #fff4df;
+  font-size: clamp(55px, 11vw, 100px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 12px 0;
+  text-shadow: 0 0 15px #fff5, 0 0 35px #ffb5a7;
+  animation: title 2s ease both;
+}
+
+@keyframes title {
+  from { opacity: 0; transform: scale(.8) translateY(25px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  color: #fff2dc;
+  font-size: clamp(20px, 4vw, 28px);
+}
+
+.intro {
+  max-width: 560px;
+  margin: 22px auto;
+  padding: 0 12px;
+  color: #ffe5e7;
+  font-size: 13px;
+  line-height: 2;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.heart-divider {
+  color: #ffe0a0;
+  font-size: 25px;
+  margin: 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* CALENDARIO */
+
+.section-title {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  color: #ffe9c4;
+  margin: 35px 0 8px;
+}
+
+.counter {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 11px;
+  margin: 17px;
+}
+
+.progress {
+  width: min(380px, 75%);
+  height: 7px;
+  margin: 0 auto 30px;
+  border-radius: 20px;
+  background: #ffffff25;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #fff, #f5ce7e, #fff);
+  box-shadow: 0 0 15px #ffe3a0;
+  transition: width .7s;
+}
+
+.calendar {
+  width: min(920px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.door {
+  min-height: 145px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #f4d69b;
+  border-radius: 17px;
+  color: white;
+  background:
+    linear-gradient(145deg, #d72b45, #790c26 75%);
+  box-shadow: 0 8px 20px #16000780,
+              inset 0 0 18px #ffffff15;
+  transition: transform .4s, box-shadow .4s;
+}
+
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ffffff50;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.door::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: #ffe9b2;
+  font-size: 12px;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; transform: rotate(0); }
+  to { opacity: 1; transform: rotate(90deg); }
+}
+
+.door:hover
