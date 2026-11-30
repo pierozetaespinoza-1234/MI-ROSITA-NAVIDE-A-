@@ -3,274 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mi calendario para Rosita ❤️</title>
+<title>Mi Navidad Contigo ❤️</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: Georgia, serif;
-    background: linear-gradient(135deg, #700b19, #c51d32, #780d1c);
-    color: white;
     min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
     overflow-x: hidden;
+    background: radial-gradient(circle at top, #c51e42, #650018 75%);
+    padding: 25px 15px 50px;
 }
 
-/* LUCES NAVIDEÑAS */
-
 .luces {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
     justify-content: space-around;
-    padding: 15px 5px;
-    background: #4c0711;
-    position: relative;
-    z-index: 2;
+    z-index: 5;
+    pointer-events: none;
 }
 
 .luz {
-    width: 13px;
-    height: 18px;
+    width: 12px;
+    height: 17px;
     border-radius: 50%;
-    background: #fff5c2;
-    box-shadow: 0 0 15px #fff;
-    animation: parpadeo 1.5s infinite alternate;
+    background: #fff4b0;
+    box-shadow: 0 0 15px #fff4b0;
+    animation: parpadear 1s infinite alternate;
 }
 
-.luz:nth-child(2n) {
-    background: #ffcf55;
-    animation-delay: .5s;
+.luz:nth-child(even) {
+    animation-delay: .6s;
 }
 
-.luz:nth-child(3n) {
-    background: #ff8e9d;
-    animation-delay: 1s;
+@keyframes parpadear {
+    from { opacity: .35; }
+    to { opacity: 1; }
 }
 
-@keyframes parpadeo {
-    from { opacity: .4; transform: scale(.8); }
-    to { opacity: 1; transform: scale(1.2); }
+h1 {
+    margin-top: 40px;
+    font-size: clamp(30px, 7vw, 48px);
+    color: #fff0c2;
+    text-shadow: 0 0 20px #ffb7c9;
+    animation: brillo 2s infinite alternate;
 }
 
-/* ENCABEZADO */
-
-header {
-    text-align: center;
-    padding: 45px 15px 25px;
+@keyframes brillo {
+    from { text-shadow: 0 0 8px #fff; }
+    to { text-shadow: 0 0 25px #ffb5c9; }
 }
 
-header h1 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    color: #fff3d0;
-    text-shadow: 0 0 15px #ffd36a;
-    animation: aparecer 2s ease;
+.subtitulo {
+    margin: 15px auto;
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.6;
 }
 
-header h2 {
-    margin-top: 15px;
-    color: #ffe2e5;
-    font-size: 1.2rem;
-    font-weight: normal;
+.arbol {
+    font-size: 65px;
+    margin: 15px;
+    animation: balanceo 3s infinite ease-in-out;
 }
 
-header p {
-    margin-top: 18px;
-    color: #fff0e8;
-    line-height: 1.7;
+@keyframes balanceo {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
 }
-
-@keyframes aparecer {
-    from { opacity: 0; transform: translateY(-25px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* CALENDARIO */
 
 .calendario {
-    max-width: 950px;
-    margin: 25px auto 60px;
-    padding: 20px;
+    max-width: 850px;
+    margin: 30px auto;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
+    gap: 13px;
 }
 
 .puerta {
     min-height: 125px;
-    border: 2px solid #ffdf91;
-    border-radius: 17px;
-    background: linear-gradient(145deg, #fff9ed, #f5d8b6);
-    color: #a20f28;
+    border: 2px solid #ffe6a0;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #fff8ed, #f5c9c9);
+    color: #8d102e;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 7px 15px #35000a66;
-    transition: .35s;
+    box-shadow: 0 5px 15px #35000c;
+    transition: .3s;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: Georgia, serif;
 }
 
 .puerta:hover:not(:disabled) {
-    transform: translateY(-8px) rotate(2deg) scale(1.04);
-    box-shadow: 0 0 25px #ffe39b;
+    transform: translateY(-7px) scale(1.04);
+    box-shadow: 0 0 25px #ffe6a0;
 }
 
-.puerta .numero {
-    font-size: 2.5rem;
+.numero {
+    font-size: 34px;
     font-weight: bold;
 }
 
-.puerta .icono {
-    font-size: 1.6rem;
-    margin-top: 5px;
+.icono {
+    font-size: 27px;
 }
 
 .puerta:disabled {
     cursor: not-allowed;
-    filter: grayscale(.4);
-    opacity: .75;
+    opacity: .85;
+    background: linear-gradient(145deg, #e6d8d8, #bda4a4);
+    color: #5e2935;
 }
 
 .puerta.abierta {
-    background: linear-gradient(145deg, #fff0c9, #fff);
-    animation: abrir .5s ease;
+    background: linear-gradient(145deg, #ffe9a9, #fff);
+    border-color: white;
 }
 
-@keyframes abrir {
-    0% { transform: scale(.8) rotate(-5deg); }
-    60% { transform: scale(1.1) rotate(3deg); }
-    100% { transform: scale(1); }
+footer {
+    margin-top: 35px;
+    line-height: 1.8;
+    color: #ffe9d7;
 }
 
-/* VENTANA DE SORPRESA */
+.firma {
+    font-size: 25px;
+    color: #ffe6a0;
+}
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: #250008df;
     z-index: 10;
+    background: #21000de8;
     justify-content: center;
     align-items: center;
     padding: 20px;
 }
 
 .contenido {
-    background: linear-gradient(145deg, #fffaf0, #ffe1df);
-    color: #870e24;
-    border: 4px solid #e8b94f;
-    border-radius: 25px;
+    background: linear-gradient(145deg, #fff9ed, #ffdce3);
+    color: #86112e;
     padding: 35px 25px;
-    max-width: 450px;
+    border-radius: 25px;
+    max-width: 430px;
     width: 100%;
-    text-align: center;
-    box-shadow: 0 0 35px #ffdc7b;
+    box-shadow: 0 0 35px #ffb9c9;
     animation: aparecer .5s ease;
 }
 
+@keyframes aparecer {
+    from { transform: scale(.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
 .contenido h2 {
-    font-size: 2rem;
     margin-bottom: 20px;
 }
 
 .contenido p {
-    font-size: 1.2rem;
-    line-height: 1.8;
+    font-size: 19px;
+    line-height: 1.7;
 }
 
 .cerrar {
     margin-top: 25px;
-    padding: 12px 28px;
+    padding: 12px 25px;
     border: none;
-    border-radius: 30px;
-    background: #a50d29;
+    border-radius: 25px;
+    background: #a90e35;
     color: white;
-    font-size: 1rem;
+    font-size: 16px;
     cursor: pointer;
 }
 
-.cerrar:hover {
-    background: #d12a46;
-}
-
-/* NIEVE */
-
-.copo {
+.nieve {
     position: fixed;
     top: -20px;
     color: white;
     pointer-events: none;
-    z-index: 1;
-    animation: caer linear infinite;
+    z-index: 8;
+    animation: caer linear forwards;
 }
 
 @keyframes caer {
     to {
         transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
     }
 }
 
-/* CORAZONES */
-
-.corazon {
-    position: fixed;
-    bottom: -30px;
-    pointer-events: none;
-    animation: flotar 7s linear infinite;
-    z-index: 1;
-}
-
-@keyframes flotar {
-    0% { transform: translateY(0) rotate(0); opacity: 0; }
-    15% { opacity: .8; }
-    100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
-}
-
-/* PIE */
-
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #ffe8d9;
-    line-height: 2;
-}
-
-footer .firma {
-    color: #ffe39b;
-    font-size: 1.3rem;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 600px) {
+@media(max-width: 550px) {
     .calendario {
         grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        padding: 12px;
+        gap: 9px;
     }
 
     .puerta {
         min-height: 105px;
     }
 
-    .puerta .numero {
-        font-size: 2rem;
-    }
-
-    header {
-        padding-top: 35px;
-    }
-}
-
-@media(max-width: 350px) {
-    .calendario {
-        grid-template-columns: repeat(2, 1fr);
+    .numero {
+        font-size: 28px;
     }
 }
 </style>
@@ -278,115 +226,88 @@ footer .firma {
 
 <body>
 
-<div class="luces">
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-    <span class="luz"></span>
-</div>
+<div class="luces" id="luces"></div>
 
-<header>
-    <h1>🎄 Mi Navidad Contigo 🎄</h1>
+<h1>🎄 Mi Navidad Contigo 🎄</h1>
 
-    <h2>Un calendario especial para mi Rosita ❤️</h2>
+<div class="arbol">🎄</div>
 
-    <p>
-        24 días, 24 sorpresas y un montón de sentimientos
-        que quiero compartir contigo.<br>
-        Cada puerta guarda un pequeño pedacito de mi corazón.
-    </p>
-</header>
+<p class="subtitulo">
+Un calendario de Adviento especial para mi Rosita ❤️<br>
+24 días, 24 sorpresas y un montón de razones para quererte.
+</p>
 
 <main class="calendario" id="calendario"></main>
 
 <footer>
-    <p>Hecho con muchísimo cariño para ti</p>
-    <p class="firma">Mi linda Rosita ❤️</p>
-    <p>Que cada día de diciembre te recuerde lo especial que eres para mí</p>
-    <p>🎁 Feliz Navidad 🎁</p>
+    Hecho con muchísimo cariño para ti<br>
+    <div class="firma">Mi linda Rosita ❤️</div>
+    Que cada día de diciembre te recuerde lo especial que eres para mí
+    <br>🎁 Feliz Navidad 🎁
 </footer>
 
 <div class="modal" id="modal">
     <div class="contenido">
         <h2 id="titulo"></h2>
         <p id="mensaje"></p>
-        <button class="cerrar" onclick="cerrarModal()">Cerrar ❤️</button>
+        <button class="cerrar" onclick="cerrarModal()">
+            Cerrar ❤️
+        </button>
     </div>
 </div>
 
 <script>
 
-// SORPRESAS DE LOS 24 DÍAS
+// MENSAJES DE LOS 24 DÍAS
 
 const sorpresas = [
 "Mi Navidad favorita comienza cuando recuerdo que tengo a alguien tan especial como tú en mi vida ❤️",
-
 "Tu sonrisa tiene esa bonita capacidad de convertir un día cualquiera en uno inolvidable",
-
 "Si pudiera guardar un momento para siempre, elegiría uno en el que estuviéramos juntos",
-
 "Me encanta descubrir cada día una nueva razón para quererte",
-
 "Tu mirada tiene una forma muy especial de quedarse en mis pensamientos",
-
 "Gracias por formar parte de mis días y de tantos recuerdos bonitos",
-
 "Hay personas que hacen más bonito el mundo sin siquiera intentarlo, tú eres una de ellas",
-
 "Una fotografía puede guardar un instante, pero mi corazón conserva todo lo que sentimos",
-
-"Me gusta pensar que todavía nos esperan muchísimas experiencias bonitas",
-
-"Tu sonrisa es uno de esos pequeños detalles que nunca me canso de admirar",
-
-"Quiero que nunca olvides lo importante que eres para mí",
-
-"Si diciembre tiene magia, una parte de ella está en poder compartirlo contigo",
-
-"Me enamora tu manera de ser y todos esos pequeños detalles que te hacen única",
-
-"Hoy quiero recordarte que mereces cosas bonitas, momentos felices y muchísimo cariño",
-
-"Cada recuerdo contigo tiene un lugar especial en mi corazón",
-
-"No necesito una Navidad perfecta, me basta con tener motivos para sonreír y uno de ellos eres tú",
-
-"Admiro esa esencia tan tuya que hace que seas alguien tan especial",
-
-"Quiero seguir construyendo recuerdos que algún día podamos mirar con una sonrisa",
-
-"Tu presencia hace que hasta los momentos más sencillos tengan un significado especial",
-
-"Gracias por las risas, las conversaciones y todos esos pequeños momentos",
-
-"Hay sentimientos que las palabras no alcanzan a explicar, y lo que siento por ti es uno de ellos",
-
-"Espero que nunca te falten razones para sonreír, porque tu felicidad también es importante para mí",
-
-"Ya casi llega Navidad, pero uno de mis regalos más bonitos ha sido coincidir contigo",
-
-"Mi querida Rosita, esta última sorpresa es para recordarte que te quiero muchísimo y que deseo que vivamos muchas Navidades llenas de recuerdos bonitos. Feliz Navidad, amor ❤️"
+"Qué bonito es saber que entre tantas personas coincidí contigo",
+"Tu sonrisa es uno de mis recuerdos favoritos",
+"Me gusta imaginar todas las Navidades que todavía podemos compartir",
+"Hoy quiero recordarte que eres una persona muy importante para mí",
+"No necesito una fecha especial para encontrar motivos para quererte",
+"Cada conversación contigo guarda algo que me gustaría recordar",
+"Tu felicidad también se ha convertido en algo muy importante para mí",
+"Si tuviera que elegir un regalo, elegiría volver a vivir nuestros momentos más bonitos",
+"Gracias por las pequeñas cosas que hacen especial nuestra historia",
+"Contigo aprendí que los detalles más sencillos pueden tener un significado enorme",
+"Me encanta la emoción que siento cuando sé que voy a verte",
+"Tu presencia convierte momentos simples en recuerdos especiales",
+"Quiero seguir construyendo recuerdos bonitos a tu lado",
+"Hoy te regalo estas palabras para recordarte cuánto significas para mí",
+"Ya casi llega Navidad, pero uno de mis regalos favoritos es tenerte en mi vida",
+"Feliz Navidad, mi amor. Ojalá esta sea una de muchas Navidades llenas de recuerdos juntos ❤️"
 ];
 
-// CREAR LAS 24 PUERTAS
+// FECHA DE INICIO DEL CALENDARIO
+
+const ANIO = 2026;
 
 const calendario = document.getElementById("calendario");
 
-const fechaActual = new Date();
-const esDiciembre2026 =
-    fechaActual.getFullYear() === 2026 &&
-    fechaActual.getMonth() === 11;
+function diaDisponible(dia) {
+    const ahora = new Date();
 
-const diaActual = esDiciembre2026 ? fechaActual.getDate() : 0;
+    const fechaActual = new Date(
+        ahora.getFullYear(),
+        ahora.getMonth(),
+        ahora.getDate()
+    );
 
-const abiertas = JSON.parse(
-    localStorage.getItem("puertasRosita") || "[]"
-);
+    const fechaPuerta = new Date(ANIO, 11, dia);
+
+    return fechaActual >= fechaPuerta;
+}
+
+// CREAR LAS 24 PUERTAS
 
 for (let i = 1; i <= 24; i++) {
 
@@ -394,45 +315,29 @@ for (let i = 1; i <= 24; i++) {
 
     puerta.className = "puerta";
 
-    const desbloqueada = i <= diaActual;
+    const desbloqueada = diaDisponible(i);
 
-    if (!desbloqueada) {
-        puerta.disabled = true;
-    }
-
-    if (abiertas.includes(i)) {
-        puerta.classList.add("abierta");
-    }
+    puerta.disabled = !desbloqueada;
 
     puerta.innerHTML = `
         <span class="numero">${i}</span>
         <span class="icono">${desbloqueada ? "🎁" : "🔒"}</span>
+        <span>${desbloqueada ? "Abrir sorpresa" : "Espera al día " + i}</span>
     `;
 
-    puerta.addEventListener("click", () => {
+    if (desbloqueada) {
+        puerta.addEventListener("click", () => {
 
-        if (!desbloqueada) return;
+            document.getElementById("titulo").innerText =
+                "✨ Día " + i + " ✨";
 
-        document.getElementById("titulo").innerText =
-            "✨ Día " + i + " ✨";
+            document.getElementById("mensaje").innerText =
+                sorpresas[i - 1];
 
-        document.getElementById("mensaje").innerText =
-            sorpresas[i - 1];
+            document.getElementById("modal").style.display = "flex";
 
-        document.getElementById("modal").style.display = "flex";
-
-        puerta.classList.add("abierta");
-
-        if (!abiertas.includes(i)) {
-            abiertas.push(i);
-            localStorage.setItem(
-                "puertasRosita",
-                JSON.stringify(abiertas)
-            );
-        }
-
-        lanzarCorazones();
-    });
+        });
+    }
 
     calendario.appendChild(puerta);
 }
@@ -443,54 +348,35 @@ function cerrarModal() {
     document.getElementById("modal").style.display = "none";
 }
 
+// LUCES NAVIDEÑAS
+
+const luces = document.getElementById("luces");
+
+for (let i = 0; i < 24; i++) {
+    const luz = document.createElement("span");
+    luz.className = "luz";
+    luces.appendChild(luz);
+}
+
 // NIEVE ANIMADA
 
 function crearNieve() {
 
     const copo = document.createElement("div");
 
-    copo.className = "copo";
-    copo.innerHTML = "❄";
+    copo.className = "nieve";
+    copo.innerText = "❄";
 
     copo.style.left = Math.random() * 100 + "vw";
-    copo.style.fontSize = (10 + Math.random() * 20) + "px";
-    copo.style.animationDuration = (5 + Math.random() * 8) + "s";
+    copo.style.fontSize = (10 + Math.random() * 18) + "px";
+    copo.style.animationDuration = (4 + Math.random() * 6) + "s";
 
     document.body.appendChild(copo);
 
-    setTimeout(() => copo.remove(), 14000);
+    setTimeout(() => copo.remove(), 10000);
 }
 
 setInterval(crearNieve, 250);
-
-// CORAZONES FLOTANTES
-
-function lanzarCorazones() {
-
-    for (let i = 0; i < 12; i++) {
-
-        const corazon = document.createElement("div");
-
-        corazon.className = "corazon";
-        corazon.innerHTML = "❤️";
-
-        corazon.style.left = Math.random() * 100 + "vw";
-        corazon.style.fontSize = (15 + Math.random() * 25) + "px";
-        corazon.style.animationDuration = (3 + Math.random() * 3) + "s";
-
-        document.body.appendChild(corazon);
-
-        setTimeout(() => corazon.remove(), 6500);
-    }
-}
-
-// CERRAR AL TOCAR FUERA DE LA VENTANA
-
-document.getElementById("modal").addEventListener("click", function(e) {
-    if (e.target === this) {
-        cerrarModal();
-    }
-});
 
 </script>
 
