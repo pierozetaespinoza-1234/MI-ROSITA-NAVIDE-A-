@@ -3,1034 +3,398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8b1025">
-<title>24 días para Rosita ❤️</title>
+<meta name="theme-color" content="#8f1025">
+<title>24 días para mi amor ❤️</title>
 <style>
-/* =========================================================
-   CALENDARIO DE ADVIENTO PARA ROSITA
-   Archivo único: index.html
-   Personaliza los textos y reemplaza los archivos de ejemplo
-   por tus propias fotografías, audios y videos.
-   ========================================================= */
-
-:root {
-  --red: #8b1025;
-  --red-dark: #4e0717;
-  --red-light: #c92d48;
-  --gold: #f5d78e;
-  --cream: #fff8ed;
-  --white: #ffffff;
-  --green: #174b38;
-  --shadow: 0 18px 55px rgba(32, 0, 10, .28);
-}
-
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-
-html {
-  scroll-behavior: smooth;
-}
-
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  color: var(--cream);
-  font-family: Georgia, "Times New Roman", serif;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(255,255,255,.12), transparent 25%),
-    radial-gradient(circle at 85% 25%, rgba(245,215,142,.12), transparent 22%),
-    linear-gradient(145deg, #3e0614, #86132a 48%, #3b0718);
-}
-
-
-button,
-input {
-  font: inherit;
-}
-
-
-button {
-  cursor: pointer;
-}
-
-
-.snow-layer {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 20;
-}
-
-
-.snowflake {
-  position: absolute;
-  top: -30px;
-  color: white;
-  opacity: .8;
-  user-select: none;
-  animation: snowfall linear infinite;
-  text-shadow: 0 0 8px rgba(255,255,255,.7);
-}
-
-
-@keyframes snowfall {
-  to {
-    transform: translate3d(70px, 110vh, 0) rotate(360deg);
-  }
-}
-
-.light-string {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 34px;
-  z-index: 25;
-  display: flex;
-  justify-content: space-around;
-  pointer-events: none;
-  border-top: 2px solid rgba(245,215,142,.55);
-}
-
-
-.bulb {
-  width: 11px;
-  height: 17px;
-  border-radius: 50% 50% 45% 45%;
-  background: #fff4b5;
-  box-shadow: 0 0 12px #fff4b5, 0 0 25px #fff4b5;
-  animation: blink 1.6s infinite alternate;
-}
-
-
-.bulb:nth-child(3n) {
-  background: #ff6c83;
-  box-shadow: 0 0 12px #ff6c83, 0 0 25px #ff6c83;
-  animation-delay: .5s;
-}
-
-
-.bulb:nth-child(3n + 1) {
-  background: #9ff0c3;
-  box-shadow: 0 0 12px #9ff0c3, 0 0 25px #9ff0c3;
-  animation-delay: 1s;
-}
-
-
-@keyframes blink {
-  from { opacity: .45; transform: scale(.85); }
-  to { opacity: 1; transform: scale(1.12); }
-}
-
-.page {
-  width: min(1120px, 92%);
-  margin: auto;
-  padding: 75px 0 55px;
-}
-
-
-.hero {
-  text-align: center;
-  padding: 45px 20px 35px;
-  animation: appear 1.2s ease both;
-}
-
-
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: .78rem;
-  margin-bottom: 18px;
-}
-
-
-.hero h1 {
-  font-size: clamp(2.5rem, 7vw, 5.4rem);
-  line-height: 1.02;
-  text-shadow: 0 5px 25px rgba(0,0,0,.35);
-}
-
-
-.hero h1 span {
-  color: var(--gold);
-  font-style: italic;
-}
-
-
-.hero-text {
-  max-width: 680px;
-  margin: 22px auto 0;
-  color: #ffe9e5;
-  line-height: 1.8;
-  font-size: 1.08rem;
-}
-
-
-.heart-mark {
-  display: inline-block;
-  color: #ff8ca0;
-  font-size: 2.1rem;
-  margin-top: 18px;
-  animation: heartbeat 1.2s infinite;
-}
-
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.22); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.15); }
-}
-
-.top-controls {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 22px 0 35px;
-}
-
-
-.control-button,
-.primary-button,
-.secondary-button {
-  border: 1px solid rgba(245,215,142,.65);
-  border-radius: 999px;
-  padding: 12px 19px;
-  color: var(--cream);
-  background: rgba(255,255,255,.1);
-  transition: transform .25s, background .25s, box-shadow .25s;
-}
-
-
-.control-button:hover,
-.primary-button:hover,
-.secondary-button:hover {
-  transform: translateY(-3px);
-  background: rgba(255,255,255,.2);
-  box-shadow: 0 8px 22px rgba(0,0,0,.2);
-}
-
-
-.primary-button {
-  background: linear-gradient(135deg, #e4b95f, #f7e3a8);
-  color: #4b1420;
-  font-weight: bold;
-}
-
-
-.progress-wrap {
-  width: min(500px, 100%);
-  margin: 0 auto 36px;
-  text-align: center;
-}
-
-
-.progress-label {
-  color: #ffe6c1;
-  margin-bottom: 9px;
-  font-size: .92rem;
-}
-
-
-.progress-track {
-  height: 10px;
-  border-radius: 20px;
-  background: rgba(255,255,255,.18);
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.2);
-}
-
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #e7b95c, #fff1b9);
-  border-radius: inherit;
-  transition: width .6s ease;
-}
-
-
-.section-title {
-  text-align: center;
-  color: var(--gold);
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
-  margin: 20px 0 10px;
-}
-
-
-.section-subtitle {
-  text-align: center;
-  color: #f8dedc;
-  margin-bottom: 28px;
-  line-height: 1.6;
-}
-
-
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
-}
-
-
-.day-card {
-  position: relative;
-  min-height: 150px;
-  border: 1px solid rgba(245,215,142,.62);
-  border-radius: 20px;
-  padding: 17px 12px;
-  color: var(--cream);
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.045)),
-    #741126;
-  box-shadow: 0 9px 22px rgba(0,0,0,.2);
-  overflow: hidden;
-  transition: transform .25s, box-shadow .25s, filter .25s;
-}
-
-
-.day-card::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(245,215,142,.28);
-  border-radius: 14px;
-  pointer-events: none;
-}
-
-
-.day-card:hover:not(:disabled) {
-  transform: translateY(-7px) rotate(-1deg);
-  box-shadow: 0 16px 30px rgba(0,0,0,.3);
-}
-
-
-.day-card:disabled {
-  cursor: not-allowed;
-  filter: saturate(.55);
-  opacity: .78;
-}
-
-
-.day-card.unlocked {
-  background: linear-gradient(145deg, #a51e37, #641026);
-}
-
-
-.day-number {
-  display: block;
-  font-size: 2.8rem;
-  line-height: 1;
-  color: var(--gold);
-  margin-bottom: 10px;
-  text-shadow: 0 3px 10px rgba(0,0,0,.3);
-}
-
-
-.day-icon {
-  display: block;
-  font-size: 1.5rem;
-  margin-bottom: 7px;
-}
-
-
-.day-name {
-  display: block;
-  font-size: .88rem;
-  line-height: 1.35;
-}
-
-
-.lock-note {
-  display: block;
-  margin-top: 7px;
-  font-size: .72rem;
-  color: #f5d7d2;
-}
-
-
-footer {
-  text-align: center;
-  padding: 45px 12px 10px;
-  color: #f8dfdc;
-  line-height: 1.8;
-}
-
-
-footer strong {
-  color: var(--gold);
-}
-
-
-/* Ventana de cada sorpresa */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: rgba(18,0,7,.82);
-  backdrop-filter: blur(9px);
-}
-
-
-.modal.show {
-  display: flex;
-  animation: fadeIn .35s ease both;
-}
-
-
-.modal-panel {
-  position: relative;
-  width: min(760px, 100%);
-  max-height: 88vh;
-  overflow-y: auto;
-  padding: 34px 25px;
-  border: 1px solid rgba(245,215,142,.7);
-  border-radius: 25px;
-  background:
-    radial-gradient(circle at top right, rgba(245,215,142,.16), transparent 35%),
-    linear-gradient(145deg, #fff9ef, #f7e9df);
-  color: #572031;
-  box-shadow: var(--shadow);
-  animation: modalPop .55s cubic-bezier(.2,.8,.2,1) both;
-}
-
-
-.close-modal {
-  position: sticky;
-  float: right;
-  top: 0;
-  border: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  color: white;
-  background: #8b1025;
-  font-size: 1.2rem;
-}
-
-
-.modal-kicker {
-  color: #9b5260;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: .72rem;
-  margin: 8px 0 10px;
-}
-
-
-.modal-title {
-  color: #85152c;
-  font-size: clamp(1.7rem, 5vw, 2.6rem);
-  margin: 0 35px 18px 0;
-  line-height: 1.15;
-}
-
-
-.modal-content {
-  font-size: 1.04rem;
-  line-height: 1.8;
-}
-
-
-.modal-content p {
-  margin: 12px 0;
-}
-
-
-.modal-content .gold-text {
-  color: #a16a17;
-  font-style: italic;
-}
-
-
-.modal-content img,
-.modal-content video {
-  max-width: 100%;
-  border-radius: 16px;
-  display: block;
-  margin: 18px auto;
-  box-shadow: 0 8px 25px rgba(70,20,30,.18);
-}
-
-
-.modal-content audio {
-  width: 100%;
-  margin: 14px 0;
-}
-
-
-.modal-content input[type="text"] {
-  width: 100%;
-  border: 1px solid #d8b9a9;
-  border-radius: 12px;
-  padding: 12px;
-  margin: 8px 0;
-  color: #572031;
-  background: white;
-}
-
-
-.modal-content button {
-  margin: 8px 5px 8px 0;
-}
-
-
-.letter-envelope {
-  width: 190px;
-  height: 125px;
-  margin: 25px auto;
-  position: relative;
-  background: #b82c45;
-  border-radius: 8px;
-  cursor: pointer;
-  box-shadow: 0 12px 25px rgba(100,10,30,.2);
-  perspective: 600px;
-}
-
-
-.letter-envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #d64b60;
-  clip-path: polygon(0 0, 50% 58%, 100% 0);
-  transform-origin: top;
-  transition: transform .8s;
-  z-index: 2;
-}
-
-
-.letter-envelope.open::before {
-  transform: rotateX(180deg);
-}
-
-
-.envelope-paper {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 8px;
-  height: 85px;
-  background: #fff9eb;
-  border-radius: 5px;
-  transition: transform .8s;
-}
-
-
-.letter-envelope.open .envelope-paper {
-  transform: translateY(-55px);
-}
-
-
-.envelope-hint {
-  text-align: center;
-  color: #8b1025;
-  font-size: .9rem;
-}
-
-
-.reason-list {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-
-.reason-list li {
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: #fff;
-  border-left: 4px solid #d7a94f;
-  animation: slideUp .5s both;
-}
-
-
-.heart-rain-area {
-  position: relative;
-  height: 240px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: linear-gradient(#ffe8ed, #fff7ed);
-}
-
-
-.falling-heart {
-  position: absolute;
-  top: -35px;
-  color: #e34a6b;
-  animation: heartFall 3.8s linear forwards;
-}
-
-
-@keyframes heartFall {
-  to { transform: translateY(290px) rotate(360deg); opacity: 0; }
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-
-.photo-slot {
-  min-height: 145px;
-  border: 2px dashed #d6b6a4;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 12px;
-  background: rgba(255,255,255,.65);
-  color: #98616a;
-}
-
-
-.poem-line {
-  opacity: 0;
-  transform: translateY(12px);
-  animation: poemAppear .8s forwards;
-  margin: 12px 0;
-  text-align: center;
-  color: #7e1a31;
-  font-style: italic;
-}
-
-
-@keyframes poemAppear {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.quiz-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  border: 1px solid #d8b9a9;
-  border-radius: 12px;
-  padding: 12px;
-  margin: 8px 0;
-  background: white;
-  color: #572031;
-}
-
-
-.quiz-option:hover {
-  background: #fff0e8;
-}
-
-
-.secret-box {
-  border: 1px dashed #b77c38;
-  border-radius: 16px;
-  padding: 18px;
-  background: #fff;
-  text-align: center;
-}
-
-
-.secret-message {
-  display: none;
-  margin-top: 16px;
-  font-style: italic;
-}
-
-
-.secret-message.visible {
-  display: block;
-  animation: appear .8s ease both;
-}
-
-
-.puzzle-board {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  max-width: 330px;
-  margin: 18px auto;
-}
-
-
-.puzzle-piece {
-  min-height: 90px;
-  border: 2px solid #d9b9a6;
-  border-radius: 8px;
-  background: #f7e6d9;
-  color: #7d2638;
-  font-size: 1.7rem;
-  font-weight: bold;
-}
-
-
-.puzzle-piece.selected {
-  background: #f4d79a;
-}
-
-
-.memory-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-
-
-.memory-card {
-  min-height: 85px;
-  border-radius: 12px;
-  border: 1px solid #d6b99f;
-  background: #8b1025;
-  color: #fff;
-  font-size: 1.5rem;
-}
-
-
-.memory-card.revealed {
-  background: #fff;
-  color: #7d1c32;
-}
-
-
-.wheel {
-  width: min(260px, 75vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  margin: 20px auto;
-  border: 8px solid #d7aa52;
-  background: conic-gradient(#9d1b35 0 25%, #f3d58e 25% 50%, #174b38 50% 75%, #d34b5f 75%);
-  display: grid;
-  place-items: center;
-  color: white;
-  font-size: 2rem;
-  box-shadow: 0 10px 25px rgba(0,0,0,.2);
-  transition: transform 3s cubic-bezier(.12,.75,.12,1);
-}
-
-
-.gift-box {
-  width: 180px;
-  height: 130px;
-  position: relative;
-  margin: 35px auto;
-  cursor: pointer;
-  animation: giftBounce 2s infinite;
-}
-
-
-.gift-base {
-  position: absolute;
-  bottom: 0;
-  width: 180px;
-  height: 100px;
-  border-radius: 8px;
-  background: #b8203d;
-}
-
-
-.gift-lid {
-  position: absolute;
-  top: 12px;
-  left: -8px;
-  width: 196px;
-  height: 35px;
-  border-radius: 7px;
-  background: #e3b657;
-  transition: transform .7s;
-  transform-origin: left bottom;
-}
-
-
-.gift-ribbon {
-  position: absolute;
-  top: 12px;
-  left: 72px;
-  width: 35px;
-  height: 118px;
-  background: #f9e9b4;
-}
-
-
-.gift-box.open .gift-lid {
-  transform: translateY(-55px) rotate(-15deg);
-}
-
-
-.gift-box.open {
-  animation: none;
-}
-
-
-@keyframes giftBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.final-stars {
-  text-align: center;
-  font-size: 2rem;
-  letter-spacing: 9px;
-  color: #d5a447;
-  animation: sparkle 1.5s infinite alternate;
-}
-
-
-@keyframes sparkle {
-  from { opacity: .55; transform: scale(.96); }
-  to { opacity: 1; transform: scale(1.05); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes modalPop {
-  from { opacity: 0; transform: scale(.88) translateY(20px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.countdown {
-  text-align: center;
-  margin: 25px auto;
-  color: #ffe8bd;
-  line-height: 1.8;
-}
-
-
-.small-note {
-  color: #956b69;
-  font-size: .86rem;
-  text-align: center;
-  margin-top: 15px;
-}
-
-
-@media (max-width: 760px) {
-  .calendar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 11px;
-  }
-
-  .day-card {
-    min-height: 135px;
-    padding: 14px 7px;
-  }
-
-  .day-number {
-    font-size: 2.25rem;
-  }
-
-  .day-name {
-    font-size: .78rem;
-  }
-
-  .modal-panel {
-    padding: 25px 17px;
-  }
-}
-
-@media (max-width: 430px) {
-  .calendar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .photo-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding-top: 35px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
+:root{--red:#8f1025;--red2:#c51f3b;--cream:#fff8ef;--gold:#f6cf75;--ink:#4a1721;--green:#164b3b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 10%,#fff2d7 0 3%,transparent 24%),linear-gradient(145deg,#5f0a1c,#a91631 52%,#6f1023);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px;z-index:0}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snowflake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.lights{display:flex;justify-content:center;gap:clamp(9px,3vw,25px);padding:15px 8px 4px;position:relative;z-index:1}
+.bulb{width:12px;height:18px;border-radius:50% 50% 45% 45%;background:#ffe8a3;box-shadow:0 0 12px currentColor;animation:blink 1.4s infinite alternate}
+.bulb:nth-child(3n){background:#ff6c79;color:#ff6c79;animation-delay:.4s}.bulb:nth-child(3n+1){background:#b4f0c8;color:#b4f0c8;animation-delay:.8s}.bulb:nth-child(3n+2){background:#ffe38b;color:#ffe38b}
+@keyframes blink{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+main{position:relative;z-index:1;width:min(1050px,94%);margin:0 auto 45px}
+.hero{text-align:center;color:#fff8ef;padding:22px 12px 18px}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:700 11px Arial,sans-serif;color:#ffdfa0}
+h1{font-size:clamp(2.2rem,7vw,4.7rem);line-height:1.03;margin:12px 0;color:#fff4dd;text-shadow:0 4px 0 #681021,0 0 24px #ffc96d}
+.hero p{max-width:650px;margin:12px auto;color:#ffe9d6;font-size:clamp(1rem,2.8vw,1.2rem);line-height:1.6}
+.signature{font-style:italic;color:#ffdc8e}
+.progress-wrap{width:min(440px,90%);margin:20px auto 0}
+.progress-label{display:flex;justify-content:space-between;color:#ffead1;font:12px Arial,sans-serif;margin-bottom:7px}
+.progress{height:9px;background:#4c0c1b;border:1px solid #f4ce83;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f4bd55,#fff0b2);transition:width .5s}
+.intro-note{text-align:center;color:#ffe8d3;font:13px Arial,sans-serif;margin:12px 0 22px}
+.calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,2vw,18px)}
+.day{min-height:128px;position:relative;border:1px solid #f2d18b;border-radius:17px;background:linear-gradient(145deg,#fffaf0,#f8e6cf);box-shadow:0 7px 0 #5b0b1b,0 12px 20px #31061066;color:var(--red);cursor:pointer;padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.day:before{content:"";position:absolute;inset:5px;border:1px dashed #d8ad67;border-radius:12px;pointer-events:none}
+.day:not(.locked):hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 11px 0 #5b0b1b,0 17px 24px #31061077}
+.day .num{font:700 clamp(1.6rem,4vw,2.2rem) Arial,sans-serif;color:#9c1730}
+.day .mini{font-size:clamp(1.15rem,3vw,1.6rem)}
+.day .dayname{font:700 clamp(.62rem,1.8vw,.78rem) Arial,sans-serif;letter-spacing:.5px;text-align:center}
+.day .lock{position:absolute;right:11px;top:10px;font-size:13px}
+.day.locked{filter:saturate(.55);cursor:not-allowed;background:linear-gradient(145deg,#e6d8ca,#cbb8a8);color:#705c55}
+.day.locked .num{color:#80666a}
+.day.opened{background:linear-gradient(145deg,#fff4d9,#f8dca8)}
+.day.opened:after{content:"✓";position:absolute;left:11px;top:8px;color:#26734b;font:bold 14px Arial}
+.day.today{outline:3px solid #ffe6a0;outline-offset:3px;animation:today 1.7s infinite}
+@keyframes today{50%{box-shadow:0 7px 0 #5b0b1b,0 0 22px #ffe8a4}}
+.footer{text-align:center;color:#ffe9d5;padding:30px 8px 10px;font-size:14px;line-height:1.7}
+.footer .heart{font-size:25px;animation:heartbeat 1s infinite}
+@keyframes heartbeat{50%{transform:scale(1.22)}}
+.music-control{display:flex;justify-content:center;margin:0 auto 18px}
+.music-btn,.action-btn{border:1px solid #f1cd83;border-radius:999px;background:linear-gradient(135deg,#fff0cf,#f2c66e);color:#701326;font-weight:bold;padding:11px 17px;cursor:pointer;box-shadow:0 4px 0 #671020;transition:.2s}
+.music-btn:active,.action-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #671020}
+.music-btn{font: bold 13px Arial,sans-serif}
+.modal{position:fixed;inset:0;background:#26050edb;z-index:10;display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px)}
+.modal.show{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#fffaf0,#f7e4cc);border:2px solid #e6bd70;border-radius:24px;padding:clamp(18px,4vw,30px);position:relative;box-shadow:0 18px 70px #0008;text-align:center}
+.modal-card:before{content:"";position:absolute;inset:8px;border:1px dashed #d4a85f;border-radius:17px;pointer-events:none}
+.close{position:sticky;top:0;float:right;z-index:2;border:0;border-radius:50%;width:35px;height:35px;background:#8f1025;color:#fff;font-size:21px;cursor:pointer}
+.modal-content{position:relative;z-index:1;clear:both}
+.modal-kicker{font:700 11px Arial,sans-serif;letter-spacing:3px;color:#a52a3b;text-transform:uppercase}
+.modal h2{font-size:clamp(1.7rem,5vw,2.5rem);color:#8f1025;margin:10px 0}
+.modal-emoji{font-size:48px;display:block;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+.modal-copy{font-size:1.05rem;line-height:1.8;white-space:pre-line;margin:16px auto;max-width:510px}
+.highlight{color:#9b1a34;font-weight:bold}
+.voice-box{margin:22px auto 5px;padding:16px 12px;border-radius:17px;background:#fff0d9;border:1px solid #e4bd78;max-width:420px}
+.voice-title{font:bold 12px Arial,sans-serif;letter-spacing:1px;color:#8f1025;margin-bottom:10px}
+.voice-btn{border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(135deg,#a20e31,#d52b4a);color:white;font:bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 0 #670b20}
+.voice-btn:disabled{opacity:.6;cursor:default}
+.voice-status{font:12px Arial,sans-serif;color:#76515a;margin-top:9px;min-height:16px}
+audio{width:100%;margin-top:10px}
+.interactive{margin:18px auto 0;max-width:480px}
+.interactive input,.interactive textarea{width:100%;border:1px solid #d8b477;border-radius:12px;padding:12px;font:15px Arial,sans-serif;background:#fffdf8;color:#4a1721}
+.interactive textarea{min-height:85px;resize:vertical}
+.choice-list{display:grid;gap:9px;margin:14px 0}
+.choice{padding:11px;border:1px solid #d9b875;border-radius:12px;background:#fff8eb;color:#702033;cursor:pointer;font:14px Arial,sans-serif}
+.choice:hover{background:#f9e3b9}
+.result{font-weight:bold;color:#8f1025;min-height:24px;margin:12px 0}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.photo-slot{min-height:105px;border:2px dashed #d7ad6a;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;background:#fff7e8;color:#80505a;font:13px Arial,sans-serif;overflow:hidden}
+.photo-slot img{width:100%;height:140px;object-fit:cover;border-radius:9px}
+.memory-card{background:#fff7e8;border-radius:15px;padding:15px;margin:10px 0;border:1px solid #e8c98e}
+.big-gift{font-size:78px;animation:gift 1.4s infinite}
+@keyframes gift{50%{transform:rotate(-7deg) scale(1.08)}}
+.small-note{font:12px Arial,sans-serif;color:#85626a;line-height:1.6}
+@media(max-width:620px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.day{min-height:112px;padding:9px 4px}.lights{gap:10px}.bulb{width:9px;height:14px}}
+@media(max-width:390px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr))}.day{min-height:100px}.day .dayname{font-size:10px}}
 </style>
 </head>
 <body>
-<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-<div class="light-string" aria-hidden="true">
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-</div>
-
-<main class="page">
+<div class="snow" id="snow"></div>
+<div class="lights" aria-hidden="true"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
+<main>
   <header class="hero">
-    <p class="eyebrow">Una Navidad llena de pequeños momentos</p>
-    <h1>Para mi <span>Rosita</span></h1>
-    <p class="hero-text">
-      24 días, 24 sorpresas y una sola intención:
-      recordarte lo especial que eres para mí.
-      Cada ventanita guarda un detalle preparado con mucho cariño.
-    </p>
-    <div class="heart-mark">♥</div>
-  </header>
-
-  <div class="top-controls">
-    <button class="control-button" id="musicButton" type="button">♫ Activar música</button>
-    <button class="control-button" id="todayButton" type="button">Ver el día de hoy</button>
-  </div>
-
-  <div class="progress-wrap">
-    <p class="progress-label" id="progressLabel">0 de 24 sorpresas descubiertas</p>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
+    <div class="eyebrow">Una Navidad hecha para ti</div>
+    <h1>24 días<br>para mi amor <span>❤️</span></h1>
+    <p>Preparé este pequeño mundo navideño con 24 sorpresas, una para cada día de diciembre. Cada ventanita guarda un pedacito de todo lo que siento por ti.</p>
+    <div class="signature">Con todo mi cariño, para mi Rosita</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Tu calendario</span><span id="progressText">0 de 24 sorpresas</span></div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
     </div>
-  </div>
-
-  <section aria-labelledby="calendarTitle">
-    <h2 class="section-title" id="calendarTitle">Tu calendario de adviento</h2>
-    <p class="section-subtitle">
-      Abre una sorpresa cada día, desde el 1 hasta el 24 de diciembre.
-      Las casillas se desbloquean automáticamente según la fecha.
-    </p>
-    <div class="calendar" id="calendar"></div>
-  </section>
-
-  <div class="countdown" id="countdown">
-    La magia de diciembre está esperando por ti ❤️
-  </div>
-
-  <footer>
-    Hecho con cariño, especialmente para <strong>Rosita</strong>.<br>
-    <span>Que cada día te regale una razón para sonreír. ❤️</span>
+  </header>
+  <div class="music-control"><button class="music-btn" id="musicToggle" onclick="toggleMusic()">♫ Activar música navideña</button></div>
+  <p class="intro-note">Abre una sorpresa cada día, del 1 al 24 de diciembre ✨</p>
+  <section class="calendar" id="calendar" aria-label="Calendario de adviento"></section>
+  <footer class="footer">
+    <div class="heart">❤️</div>
+    <div>Que cada día te recuerde lo especial que eres para mí</div>
+    <div class="signature">De tu amor, para ti</div>
   </footer>
 </main>
 
-<div class="modal" id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-panel">
-    <button class="close-modal" id="closeModal" aria-label="Cerrar">×</button>
-    <p class="modal-kicker" id="modalKicker">Una sorpresa para ti</p>
-    <h2 class="modal-title" id="modalTitle"></h2>
+<div class="modal" id="modal" onclick="outsideClose(event)">
+  <div class="modal-card">
+    <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
     <div class="modal-content" id="modalContent"></div>
   </div>
 </div>
 
-<audio id="backgroundMusic" loop>
-  <!-- Cambia navidad.mp3 por el nombre de tu archivo musical -->
-  <source src="navidad.mp3" type="audio/mpeg">
+<audio id="backgroundMusic" loop preload="none">
+  <source src="audios/musica-navidad.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-/* =========================================================
-   DATOS DE LAS 24 SORPRESAS
-   Cambia los textos de ejemplo y los nombres de archivos.
-   Para fotos: coloca los archivos junto a index.html.
-   ========================================================= */
+/* CONFIGURACIÓN:
+   - Deja MODO_PRUEBA en false para que se abra un día según la fecha.
+   - Ponlo en true mientras pruebas la página.
+*/
+const MODO_PRUEBA = false;
+const ANIO_CALENDARIO = 2026;
 
-const surprises = [
-  {
-    day: 1,
-    icon: "💌",
-    name: "Una carta navideña",
-    type: "letter",
-    title: "Una carta para mi Rosita",
-    text: "Mi linda Rosita: en esta Navidad quería regalarte algo que no se envuelve con papel, sino que se prepara con cariño. Gracias por formar parte de mis días, por tu sonrisa y por todos esos pequeños momentos que hacen tan bonito lo nuestro. Deseo que esta temporada te encuentre rodeada de alegría y que nunca olvides lo importante que eres para mí. Con mucho cariño, Piero. ❤️"
-  },
-  {
-    day: 2,
-    icon: "💗",
-    name: "10 razones por las que te amo",
-    type: "reasons",
-    title: "Diez razones que me recuerdan a ti",
-    items: [
-      "Por tu sonrisa, que puede mejorar cualquier día.",
-      "Por tu mirada, que tiene algo que siempre me encanta.",
-      "Por tu forma de ser.",
-      "Por las conversaciones que compartimos.",
-      "Por hacer especiales los momentos sencillos.",
-      "Por tu manera de demostrar cariño.",
-      "Por las risas que tenemos juntos.",
-      "Por todo lo que aprendo a tu lado.",
-      "Por los recuerdos que seguimos construyendo.",
-      "Porque eres tú, Rosita, y eso ya es muy especial."
-    ]
-  },
-  {
-    day: 3,
-    icon: "🎵",
-    name: "Una canción dedicada",
-    type: "song",
-    title: "Esta canción es para ti",
-    text: "Hay canciones que, apenas empiezan, nos hacen pensar en alguien especial. Esta es una de ellas. ❤️",
-    file: "cancion-dedicada.mp3"
-  },
-  {
-    day: 4,
-    icon: "💞",
-    name: "Lluvia de corazones",
-    type: "hearts",
-    title: "Una lluvia de cariño",
-    text: "Si pudiera convertir todo el cariño que te tengo en algo visible, probablemente se vería así."
-  },
-  {
-    day: 5,
-    icon: "📸",
-    name: "Nuestra galería",
-    type: "gallery",
-    title: "Pequeños instantes, grandes recuerdos",
-    photos: [
-      { file: "foto1.jpg", caption: "Un recuerdo que guardo con cariño." },
-      { file: "foto2.jpg", caption: "Una fotografía, muchas emociones." },
-      { file: "foto3.jpg", caption: "Qué bonito es compartir momentos contigo." },
-      { file: "foto4.jpg", caption: "Y todavía nos quedan muchos recuerdos por crear." }
-    ]
-  },
-  {
-    day: 6,
-    icon: "📝",
-    name: "Un poema para ti",
-    type: "poem",
-    title: "Un poema para Rosita",
-    lines: [
-      "Hay sonrisas que iluminan los días,",
-      "miradas que se quedan en la memoria,",
-      "y personas que, sin hacer ruido,",
-      "se convierten en una parte bonita de nuestra historia.",
-      "Tú eres una de esas personas,",
-      "y qué bonito es poder decírtelo."
-    ]
-  },
-  {
-    day: 7,
-    icon: "❓",
-    name: "Test sobre nosotros",
-    type: "quiz",
-    title: "¿Cuánto recuerdas de nosotros?",
-    questions: [
-      {
-        q: "¿Qué detalle tuyo me encanta especialmente?",
-        options: ["Tu sonrisa y tu mirada", "Tu color favorito", "Tu forma de c
+/* Audios de tu voz: graba cada lectura y guarda el MP3 con estos nombres.
+   Los botones aparecen únicamente en los días que tienen una lectura.
+   Puedes cambiar o añadir números y archivos aquí.
+*/
+const AUDIOS_VOZ = {
+  1:"audios/dia1.mp3",
+  2:"audios/dia2.mp3",
+  4:"audios/dia4.mp3",
+  6:"audios/dia6.mp3",
+  8:"audios/dia8.mp3",
+  11:"audios/dia11.mp3",
+  12:"audios/dia12.mp3",
+  13:"audios/dia13.mp3",
+  14:"audios/dia14.mp3",
+  15:"audios/dia15.mp3",
+  16:"audios/dia16.mp3",
+  18:"audios/dia18.mp3",
+  20:"audios/dia20.mp3",
+  24:"audios/dia24.mp3"
+};
+
+const SORPRESAS = [
+{n:1,icon:"💌",name:"Una carta navideña",title:"Para comenzar diciembre",type:"letter",text:`Mi amor ❤️
+
+Llegó diciembre y quería que este mes tuviera algo distinto para ti. Por eso preparé estas 24 sorpresas, pensando en tu sonrisa y en lo bonito que es tenerte en mi vida.
+
+Ya son seis meses compartiendo momentos, conversaciones, risas y también días no tan fáciles. Y si algo tengo claro es que me encanta seguir conociéndote, descubrir nuevas cosas de ti y encontrar motivos para quererte cada día más.
+
+Hay algo en tu sonrisa y en tu mirada que siempre consigue llamar mi atención, incluso cuando no estás intentando hacerlo. Me gusta cómo haces especiales momentos que parecen sencillos.
+
+Ojalá cada sorpresa te saque una sonrisa. No es algo perfecto ni enorme, pero está hecho con muchísimo cariño, especialmente para ti.
+
+Te quiero muchísimo, mi amor. Que este diciembre nos regale recuerdos bonitos. ❤️`},
+{n:2,icon:"💗",name:"10 razones",title:"Diez razones por las que te quiero",type:"reasons",text:`1. Por tu sonrisa, que tiene una forma única de alegrarme.
+2. Por tu mirada, que siempre consigue atraparme.
+3. Por tu manera de hablar conmigo.
+4. Por las pequeñas cosas que haces sin darte cuenta.
+5. Porque contigo puedo ser yo mismo.
+6. Por cada risa que compartimos.
+7. Por cómo haces que un día común se vuelva especial.
+8. Porque me gusta aprender cosas nuevas de ti.
+9. Por los recuerdos que ya construimos.
+10. Porque, entre tantas personas, eres tú quien ocupa un lugar tan importante en mi corazón.`},
+{n:3,icon:"🎵",name:"Una canción",title:"Esta canción me recuerda a ti",type:"song",text:`Hay canciones que, apenas empiezan, nos hacen pensar en alguien. Esta te la dedico porque quiero que, cuando la escuches, recuerdes que hay alguien que piensa en ti con muchísimo cariño.
+
+Coloca tu canción especial en la carpeta audios y ponle el nombre cancion-dedicada.mp3.`},
+{n:4,icon:"💞",name:"Lluvia de corazones",title:"Un montón de cariño para ti",type:"hearts",text:`Si pudiera convertir todo el cariño que te tengo en algo que pudieras ver, probablemente sería una lluvia interminable de corazones. Así que hoy te regalo esta pequeña lluvia, solo porque sí y porque te mereces muchos momentos bonitos.`},
+{n:5,icon:"📸",name:"Nuestra galería",title:"Pequeños recuerdos, grandes momentos",type:"gallery",text:`Cada fotografía guarda un instante que ya forma parte de nuestra historia. Aquí puedes colocar algunas de nuestras fotos favoritas. Cambia las imágenes de ejemplo por las nuestras y vuelve a recorrer esos recuerdos.`},
+{n:6,icon:"📝",name:"Un poema",title:"Lo que me pasa contigo",type:"poem",text:`Me gusta tu sonrisa sin motivo,
+y esa mirada que me hace detener,
+me gusta que en medio de lo cotidiano
+siempre encuentre algo nuevo que querer.
+
+No necesito un día extraordinario,
+ni una ocasión que tenga que esperar,
+porque hasta en los momentos más sencillos
+contigo hay algo bonito que guardar.
+
+Y si me preguntan qué es lo que siento,
+no buscaría una explicación complicada:
+es esa emoción que llega de repente
+cuando recuerdo que estás en mi vida, mi amada.`},
+{n:7,icon:"❓",name:"¿Cuánto me conoces?",title:"Un pequeño juego de nosotros",type:"quiz",text:`A ver cuánto recuerdas de lo que me gusta. No hay nota ni premio: solo quiero jugar un ratito contigo.`},
+{n:8,icon:"🔐",name:"Carta secreta",title:"Un secreto que quiero contarte",type:"letter",text:`Mi amor, hay algo que quizá no te digo todas las veces que debería: valoro muchísimo tenerte en mi vida.
+
+A veces una conversación contigo puede cambiar por completo cómo me siento. Me gusta saber de tu día, escucharte y compartir hasta las cosas más pequeñas.
+
+No quiero que pienses que tienes que ser perfecta conmigo. Me gusta que podamos ser nosotros, aprender, conversar y mejorar cuando algo no sale bien.
+
+Gracias por dejarme formar parte de tu vida. Eres muy importante para mí. ❤️`},
+{n:9,icon:"🎧",name:"Nuestra playlist",title:"Canciones para acompañarte",type:"playlist",text:`Esta es una pequeña playlist para que tengas música que te acompañe. Puedes añadir aquí las canciones que te recuerden a nosotros o que quieras dedicarme. ¡Que suene nuestra banda sonora!`},
+{n:10,icon:"🧩",name:"Un recuerdo en piezas",title:"Arma nuestra foto",type:"puzzle",text:`Hoy toca un pequeño reto. Elige una foto nuestra en tu dispositivo y arma el recuerdo. Cuando termines, tendrás una imagen completa para guardar en tu memoria.`},
+{n:11,icon:"☕",name:"Una cita virtual",title:"Una cita solo para nosotros",type:"date",text:`Hoy tenemos una cita, aunque sea desde donde estemos. La idea es sencilla: prepara algo rico, busca un lugar cómodo y hagamos un ratito para conversar. Lo importante no es el plan, sino compartirlo contigo.`},
+{n:12,icon:"💌",name:"Una carta del futuro",title:"Un mensaje desde nuestro futuro",type:"letter",text:`Hola, amor. Somos nosotros, un poquito más adelante en el tiempo.
+
+Ojalá al leer esto sigamos conservando esa confianza para contarnos las cosas, las ganas de reír juntos y la paciencia para entendernos. Espero que hayamos sumado muchos recuerdos, aprendido de nuestros errores y celebrado nuestros pequeños logros.
+
+No sé exactamente qué tendrá preparado el futuro, pero sí sé que cada día podemos elegir tratarnos con cariño, respeto y sinceridad.
+
+Si estás leyendo esto, quiero que recuerdes algo: lo bonito no está en tener una historia perfecta, sino en construir una historia real, cuidándonos mutuamente.`},
+{n:13,icon:"📖",name:"Álbum de recuerdos",title:"Nuestra pequeña historia",type:"memories",text:`Seis meses ya nos han dejado momentos que vale la pena guardar. Hoy te dejo un álbum para completar con nuestros recuerdos favoritos: una fecha, una anécdota, una frase o ese momento que siempre nos hace reír.`},
+{n:14,icon:"❤️",name:"24 motivos",title:"24 motivos para quererte",type:"reasons",text:`1. Tu sonrisa.
+2. Tu mirada.
+3. Tu forma de expresarte.
+4. Tus ocurrencias.
+5. Tu manera de hacerme reír.
+6. Tus detalles.
+7. Tu voz.
+8. Tu forma de escuchar.
+9. Tus ideas.
+10. Tu personalidad.
+11. Los momentos espontáneos.
+12. Las conversaciones largas.
+13. Los pequeños gestos.
+14. Tu manera de emocionarte.
+15. Los recuerdos que compartimos.
+16. Tu compañía.
+17. La confianza que construimos.
+18. Lo que aprendo contigo.
+19. Tu sinceridad.
+20. Tu cariño.
+21. La alegría de verte.
+22. La ilusión de crear nuevos recuerdos.
+23. Lo importante que eres para mí.
+24. Simplemente, porque eres tú.`},
+{n:15,icon:"🎲",name:"Preguntas para ti",title:"Quiero saber más de ti",type:"questions",text:`Hoy quiero dejarte unas preguntas para conocerte todavía más. Responde con sinceridad; me encantará leer tus respuestas.`},
+{n:16,icon:"🤝",name:"Una promesa",title:"Algo que quiero cuidar",type:"promise",text:`Te prometo seguir esforzándome por escucharte, hablar con sinceridad y tratar tus sentimientos con respeto. Prometo no dar por sentado los pequeños detalles y recordar que una relación bonita también se construye con paciencia, confianza y acciones.
+
+No te prometo ser perfecto, amor; te prometo poner de mi parte y aprender contigo.`},
+{n:17,icon:"🌟",name:"Un fondo para ti",title:"Un detalle para tu pantalla",type:"wallpaper",text:`Te dejo un pequeño diseño navideño con una frase para que te acompañe. Puedes guardar esta tarjeta como captura de pantalla y usarla de fondo si te gusta.`},
+{n:18,icon:"📚",name:"Nuestra historia",title:"Una historia que seguimos escribiendo",type:"story",text:`Había una vez dos personas que comenzaron a compartir conversaciones y momentos. Sin darse cuenta, fueron creando recuerdos, aprendiendo detalles del otro y encontrando razones para seguir eligiéndose.
+
+No todo tenía que salir perfecto. A veces tocaba conversar, comprender y volver a intentarlo. Pero cada experiencia les enseñaba algo.
+
+Y la historia no terminaba aquí, porque todavía quedaban muchas páginas por escribir. ❤️`},
+{n:19,icon:"🎡",name:"Ruleta sorpresa",title:"Deja que la suerte elija",type:"roulette",text:`Gira la ruleta y descubre tu pequeño reto bonito de hoy.`},
+{n:20,icon:"💬",name:"Lluvia de mensajes",title:"Un montón de cositas que quiero decirte",type:"messages",text:`Me encanta tu sonrisa. Me gusta tu mirada. Me alegra saber de ti. Gracias por cada conversación. Me gusta compartir mis días contigo. Eres importante para mí. Me encanta seguir conociéndote. Te mando un montón de cariño, amor. ❤️`},
+{n:21,icon:"🎬",name:"Un video para ti",title:"Un recuerdo en movimiento",type:"video",text:`Este espacio es para un video que prepare especialmente para ti. Puedes colocar un video tuyo o uno que hayamos hecho juntos dentro de la carpeta videos, con el nombre video-para-ti.mp4.`},
+{n:22,icon:"🎙️",name:"Mi voz para ti",title:"Un mensajito hablado",type:"voice",text:`Hoy no quiero escribir demasiado. Quiero que escuches mi voz y recibas este mensaje como si estuviera diciéndotelo en persona: te quiero muchísimo, amor. Gracias por estos momentos y por ser alguien tan especial en mi vida.`},
+{n:23,icon:"🎁",name:"Un regalo virtual",title:"Abre tu regalito",type:"gift",text:`No es un regalo que puedas envolver con papel, pero sí uno que preparé pensando en ti. Ojalá te saque una sonrisa. ¡Toca la cajita!`},
+{n:24,icon:"🎄",name:"La última sorpresa",title:"Feliz Navidad, mi amor",type:"final",text:`Mi amor ❤️
+
+Llegamos al último día de este calendario. Preparé cada sorpresa con la ilusión de regalarte un momento bonito y recordarte cuánto significas para mí.
+
+Gracias por estos seis meses y por cada recuerdo que hemos ido construyendo. Me encanta tu sonrisa, tu mirada y esa emoción que todavía siento cuando pienso en ti.
+
+Deseo que tengas una Navidad llena de tranquilidad, alegría y cariño. Ojalá sigamos creando momentos, aprendiendo a comprendernos y cuidando esto tan bonito que compartimos.
+
+Este calendario termina, pero todavía tenemos muchas cosas por vivir y recordar.
+
+Feliz Navidad, mi amor. Te quiero muchísimo. ❤️`}
+];
+
+const calendar=document.getElementById("calendar");
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modalContent");
+let currentDay=0;
+let audioActivo=null;
+let puzzleImageUrl=null;
+
+function permitido(n){
+  if(MODO_PRUEBA) return true;
+  const now=new Date();
+  const fecha=new Date(ANIO_CALENDARIO,11,n,0,0,0);
+  return now>=fecha;
+}
+function dibujarCalendario(){
+  calendar.innerHTML="";
+  SORPRESAS.forEach(s=>{
+    const opened=localStorage.getItem("adviento_abierto_"+s.n)==="si";
+    const allowed=permitido(s.n);
+    const b=document.createElement("button");
+    b.className="day"+(!allowed?" locked":"")+(opened?" opened":"");
+    if(!MODO_PRUEBA && new Date().getFullYear()===ANIO_CALENDARIO && new Date().getMonth()===11 && new Date().getDate()===s.n)b.classList.add("today");
+    b.disabled=!allowed;
+    b.innerHTML=`<span class="lock">${allowed?(opened?"💝":"✨"):"🔒"}</span><span class="num">${String(s.n).padStart(2,"0")}</span><span class="mini">${s.icon}</span><span class="dayname">${s.name}</span>`;
+    b.addEventListener("click",()=>abrirDia(s.n));
+    calendar.appendChild(b);
+  });
+  actualizarProgreso();
+}
+function actualizarProgreso(){
+  const count=SORPRESAS.filter(s=>localStorage.getItem("adviento_abierto_"+s.n)==="si").length;
+  document.getElementById("progressText").textContent=`${count} de 24 sorpresas`;
+  document.getElementById("progressFill").style.width=(count/24*100)+"%";
+}
+function abrirDia(n){
+  const s=SORPRESAS.find(x=>x.n===n);
+  if(!s||!permitido(n))return;
+  currentDay=n;
+  localStorage.setItem("adviento_abierto_"+n,"si");
+  const audioPath=AUDIOS_VOZ[n];
+  modalContent.innerHTML=`<div class="modal-kicker">Día ${String(n).padStart(2,"0")} · Diciembre</div><span class="modal-emoji">${s.icon}</span><h2>${s.title}</h2><div class="modal-copy">${escapeHtml(s.text)}</div><div id="activity"></div>${audioPath?voicePlayer(audioPath):""}<div style="margin-top:18px"><button class="action-btn" onclick="closeModal()">Guardar este momento ❤️</button></div>`;
+  modal.classList.add("show");
+  document.body.style.overflow="hidden";
+  prepararActividad(s);
+  actualizarProgreso();
+}
+function voicePlayer(path){
+  return `<div class="voice-box"><div class="voice-title">UNA SORPRESA PARA TUS OÍDOS</div><button class="voice-btn" id="voiceButton" onclick="reproducirMiVoz()">❤️♫ Escucha la voz de mi amor</button><audio id="myVoiceAudio" preload="metadata"><source src="${path}" type="audio/mpeg"></audio><div class="voice-status" id="voiceStatus">Pulsa el corazón para escucharme leer esta sorpresa</div></div>`;
+}
+function reproducirMiVoz(){
+  const a=document.getElementById("myVoiceAudio"),b=document.getElementById("voiceButton"),st=document.getElementById("voiceStatus");
+  if(!a)return;
+  if(audioActivo&&audioActivo!==a){audioActivo.pause();audioActivo.currentTime=0}
+  audioActivo=a;
+  if(a.paused){
+    a.play().then(()=>{b.textContent="⏸ Pausar mi voz";st.textContent="Reproduciendo tu audio ❤️"}).catch(()=>{st.textContent="No se encontró el audio. Revisa el nombre y la carpeta audios."});
+  }else{a.pause();b.textContent="❤️♫ Escucha la voz de mi amor";st.textContent="Audio pausado"}
+  a.onended=()=>{b.textContent="❤️♫ Escucha la voz de mi amor";st.textContent="¿Lo escuchamos otra vez? ❤️"};
+}
+function prepararActividad(s){
+  const area=document.getElementById("activity");
+  if(!area)return;
+  if(s.type==="song")area.innerHTML=`<div class="interactive"><audio controls preload="metadata" style="width:100%"><source src="audios/cancion-dedicada.mp3" type="audio/mpeg"></audio><p class="small-note">Añade tu canción en audios/cancion-dedicada.mp3. Usa solo una canción que tengas permiso para compartir.</p></div>`;
+  if(s.type==="hearts")area.innerHTML=`<div id="heartRain" style="font-size:25px;line-height:1.8;min-height:80px"></div><button class="action-btn" onclick="lluviaCorazones()">Haz llover corazones 💗</button>`;
+  if(s.type==="gallery")area.innerHTML=`<div class="photo-grid">${[1,2,3,4].map(i=>`<div class="photo-slot"><img src="fotos/foto${i}.jpg" alt="Recuerdo ${i}" onerror="this.style.display='none';this.parentElement.textContent='Coloca aquí fotos/foto${i}.jpg'"></div>`).join("")}</div><p class="small-note">Puedes añadir fotos/foto1.jpg, foto2.jpg, foto3.jpg y foto4.jpg dentro de la carpeta fotos.</p>`;
+  if(s.type==="quiz")area.innerHTML=`<div class="interactive"><p><b>¿Qué detalle mío te gusta más?</b></p><div class="choice-list"><button class="choice" onclick="respuestaQuiz('¡Qué bonito que lo recuerdes! ❤️')">Mi forma de hacerte reír</button><button class="choice" onclick="respuestaQuiz('Me encanta que conozcas esos pequeños detalles 💗')">Mis ocurrencias y detalles</button><button class="choice" onclick="respuestaQuiz('Todas son válidas, porque lo importante es que somos nosotros 🥰')">Todo un poquito</button></div><div class="result" id="quizResult"></div></div>`;
+  if(s.type==="playlist")area.innerHTML=`<div class="interactive"><div class="memory-card">🎶 Canción 1: una que te dedico</div><div class="memory-card">🎶 Canción 2: una que te haga bailar</div><div class="memory-card">🎶 Canción 3: una que te recuerde un momento bonito</div><p class="small-note">Personaliza esta lista escribiendo tus canciones favoritas en el texto del día.</p></div>`;
+  if(s.type==="puzzle")area.innerHTML=`<div class="interactive"><input type="file" accept="image/*" onchange="cargarPuzzle(event)"><div id="puzzleArea" class="photo-slot" style="min-height:180px;margin-top:12px">Elige una foto para descubrir tu recuerdo 🧩</div></div>`;
+  if(s.type==="date")area.innerHTML=`<div class="interactive"><div class="memory-card">☕ Algo rico para tomar</div><div class="memory-card">🎵 Una canción que nos guste</div><div class="memory-card">💬 Una conversación sin apuros</div><textarea placeholder="Escribe aquí qué te gustaría hacer en nuestra próxima cita..."></textarea></div>`;
+  if(s.type==="memories")area.innerHTML=`<div class="interactive"><textarea placeholder="Nuestro recuerdo favorito..."></textarea><textarea placeholder="Algo que siempre me hace reír..."></textarea><textarea placeholder="Un momento que quiero repetir..."></textarea></div>`;
+  if(s.type==="questions")area.innerHTML=`<div class="interactive"><p><b>Responde estas tres preguntitas:</b></p><textarea placeholder="¿Cuál ha sido uno de tus momentos favoritos conmigo?"></textarea><textarea placeholder="¿Qué te gustaría que hagamos juntos?"></textarea><textarea placeholder="¿Qué cosa pequeña te alegra el día?"></textarea></div>`;
+  if(s.type==="wallpaper")area.innerHTML=`<div class="interactive"><div id="wallpaper" style="padding:35px 12px;border-radius:18px;color:#fff8e8;background:radial-gradient(circle at top,#df5a68,#7c0c28 70%);border:5px double #f5d58f"><div style="font-size:48px">🎄❤️🎄</div><h2 style="color:#fff4dd">Mi lugar bonito</h2><p>también es donde estás tú</p><div style="font-size:25px">✨ ❄️ ✨</div></div><p class="small-note">Puedes hacer una captura de pantalla de esta tarjeta para guardarla.</p></div>`;
+  if(s.type==="story")area.innerHTML=`<div class="interactive"><button class="action-btn" onclick="siguienteHistoria()">Leer la siguiente página 📖</button><div class="result" id="storyResult">Página 1: Dos personas comenzaron a conocerse y descubrieron que una conversación podía convertirse en su parte favorita del día.</div></div>`;
+  if(s.type==="roulette")area.innerHTML=`<div class="interactive"><div style="font-size:60px" id="rouletteIcon">🎡</div><button class="action-btn" onclick="girarRuleta()">Girar mi sorpresa</button><div class="result" id="rouletteResult"></div></div>`;
+  if(s.type==="messages")area.innerHTML=`<div class="interactive" id="messageRain" style="display:grid;gap:8px"></div><button class="action-btn" onclick="mostrarMensajes()">Ver más mensajitos 💬</button>`;
+  if(s.type==="video")area.innerHTML=`<div class="interactive"><video controls playsinline style="width:100%;max-height:300px;border-radius:14px;background:#2b1018"><source src="videos/video-para-ti.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video><p class="small-note">Guarda tu video como videos/video-para-ti.mp4.</p></div>`;
+  if(s.type==="voice")area.innerHTML=`<div class="interactive"><div class="memory-card">🎙️ Este día puedes escuchar el audio especial de tu voz. Grábalo y guárdalo como audios/dia22.mp3.</div><audio controls style="width:100%"><source src="audios/dia22.mp3" type="audio/mpeg"></audio></div>`;
+  if(s.type==="gift")area.innerHTML=`<div class="interactive"><button style="border:0;background:none;cursor:pointer" onclick="abrirRegalo()"><div class="big-gift" id="giftIcon">🎁</div><span class="small-note">Toca para abrir</span></button><div class="result" id="giftResult"></div></div>`;
+  if(s.type==="final")area.innerHTML=`<div class="interactive"><div style="font-size:55px;animation:bob 2s infinite">🎄💝🎄</div><div class="memory-card">Mi deseo para esta Navidad es que nunca nos falten el respeto, la confianza, las risas y las ganas de construir recuerdos bonitos.</div></div>`;
+}
+function escapeHtml(t){return t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function closeModal(){
+  const audios=modalContent.querySelectorAll("audio,video");
+  audios.forEach(a=>{a.pause();a.currentTime=0});
+  audioActivo=null;modal.classList.remove("show");document.body.style.overflow="";
+}
+function outsideClose(e){if(e.target===modal)closeModal()}
+function respuestaQuiz(t){document.getElementById("quizResult").textContent=t}
+function lluviaCorazones(){
+  const el=document.getElementById("heartRain");if(!el)return;
+  el.innerHTML=Array.from({length:30},(_,i)=>`<span style="display:inline-block;animation:bob ${.7+(i%5)*.2}s infinite;margin:0 4px">${["❤️","💗","💖","💕","💞"][i%5]}</span>`).join("");
+}
+let historiaPaso=1;
+function siguienteHistoria(){
+  const paginas=["Página 2: Compartieron risas, detalles y conversaciones que hicieron que se conocieran un poquito más.","Página 3: Aprendieron que quererse también significa escucharse, respetarse y hablar cuando algo preocupa.","Página 4: Y entendieron que lo mejor de su historia era que todavía podían seguir escribiéndola juntos. ❤️"];
+  const el=document.getElementById("storyResult");if(!el)return;
+  el.textContent=paginas[(historiaPaso-1)%paginas.length];historiaPaso++;
+}
+function girarRuleta(){
+  const retos=["Mándame una canción que te guste 🎵","Dime un recuerdo que te haga sonreír 😊","Elige una película para ver juntos 🎬","Escríbeme tres cosas que te alegren 💗","Piensa en una cita que te gustaría tener ☕"];
+  const el=document.getElementById("rouletteResult"),ic=document.getElementById("rouletteIcon");
+  ic.style.transform="rotate(720deg)";setTimeout(()=>ic.style.transform="",550);
+  el.textContent=retos[Math.floor(Math.random()*retos.length)];
+}
+function mostrarMensajes(){
+  const el=document.getElementById("messageRain");if(!el)return;
+  const arr=["Tu sonrisa me encanta ❤️","Me gusta tenerte en mi vida","Gracias por cada momento","Tu mirada es muy especial para mí","Me encanta seguir conociéndote","Te mando un beso enorme 💋"];
+  el.innerHTML=arr.map((x,i)=>`<div class="memory-card" style="animation:fade .${3+i%4}s">${x}</div>`).join("");
+}
+function abrirRegalo(){
+  document.getElementById("giftIcon").textContent="💝";
+  document.getElementById("giftResult").textContent="¡Sorpresa! Mi regalo es seguir compartiendo contigo momentos que nos hagan felices. ❤️";
+}
+function cargarPuzzle(event){
+  const file=event.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);const area=document.getElementById("puzzleArea");
+  area.innerHTML="";const img=document.createElement("img");img.src=url;img.style.width="100%";img.style.maxHeight="280px";img.style.objectFit="contain";area.appendChild(img);
+}
+function toggleMusic(){
+  const a=document.getElementById("backgroundMusic"),b=document.getElementById("musicToggle");
+  if(a.paused){a.play().then(()=>b.textContent="♫ Pausar música").catch(()=>b.textContent="No se encontró audios/musica-navidad.mp3")}
+  else{a.pause();b.textContent="♫ Activar música navideña"}
+}
+function crearNieve(){
+  const box=document.getElementById("snow");
+  for(let i=0;i<38;i++){
+    const f=document.createElement("span");f.className="snowflake";f.textContent=Math.random()>.5?"❄":"✦";
+    f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*13)+"px";
+    f.style.animationDuration=(7+Math.random()*12)+"s";f.style.animationDelay=(-Math.random()*18)+"s";
+    box.appendChild(f);
+  }
+}
+crearNieve();dibujarCalendario();
+</script>
+</body>
+</html>
