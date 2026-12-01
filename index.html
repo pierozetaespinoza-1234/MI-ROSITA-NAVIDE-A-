@@ -309,7 +309,18 @@ function abrirDia(n){
   actualizarProgreso();
 }
 function voicePlayer(path){
-  return `<div class="voice-box"><div class="voice-title">UNA SORPRESA PARA TUS OÍDOS</div><button class="voice-btn" id="voiceButton" onclick="reproducirMiVoz()">❤️♫ Escucha la voz de mi amor</button><audio id="myVoiceAudio" preload="metadata"><source src="${path}" type="audio/mpeg"></audio><div class="voice-status" id="voiceStatus">Pulsa el corazón para escucharme leer esta sorpresa</div></div>`;
+  const formato = path.toLowerCase().endsWith(".ogg")
+    ? "audio/ogg"
+    : "audio/mpeg";
+
+  return `<div class="voice-box">
+    <div class="voice-title">UNA SORPRESA PARA TUS OÍDOS</div>
+    <button class="voice-btn" id="voiceButton" onclick="reproducirMiVoz()">❤️♫ Escucha la voz de mi amor</button>
+    <audio id="myVoiceAudio" preload="metadata">
+      <source src="${path}" type="${formato}">
+    </audio>
+    <div class="voice-status" id="voiceStatus">Pulsa el corazón para escucharme leer esta sorpresa</div>
+  </div>`;
 }
 function reproducirMiVoz(){
   const a=document.getElementById("myVoiceAudio"),b=document.getElementById("voiceButton"),st=document.getElementById("voiceStatus");
