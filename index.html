@@ -34,13 +34,59 @@ h1{font-size:clamp(2.2rem,7vw,4.7rem);line-height:1.03;margin:12px 0;color:#fff4
 .day:before{content:"";position:absolute;inset:5px;border:1px dashed #d8ad67;border-radius:12px;pointer-events:none}
 .day:not(.locked):hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 11px 0 #5b0b1b,0 17px 24px #31061077}
 .day .num{font:700 clamp(1.6rem,4vw,2.2rem) Arial,sans-serif;color:#9c1730}
-.day .mini{font-size:clamp(1.15rem,3vw,1.6rem)}
+
+/* Portadas de regalo para mantener el misterio de cada día */
+.day .gift-cover{
+  --gift-main:#d92748;
+  --gift-light:#ff8aa0;
+  --gift-ribbon:#f5cc70;
+  width:62px;height:54px;position:relative;display:block;margin:5px auto 2px;
+  filter:drop-shadow(0 4px 3px #6d263044);
+  transition:transform .25s ease;
+}
+.day:hover .gift-cover{transform:translateY(-3px) scale(1.06)}
+.day .gift-box{
+  position:absolute;left:8px;right:8px;bottom:2px;height:34px;
+  border:2px solid #fff0d2;border-radius:4px 4px 8px 8px;
+  background:linear-gradient(135deg,var(--gift-light),var(--gift-main));
+}
+.day .gift-lid{
+  position:absolute;z-index:2;left:4px;right:4px;top:15px;height:10px;
+  border:2px solid #fff0d2;border-radius:4px;
+  background:linear-gradient(135deg,var(--gift-light),var(--gift-main));
+}
+.day .gift-band{
+  position:absolute;z-index:3;top:15px;bottom:2px;left:27px;width:9px;
+  background:linear-gradient(90deg,#fff0bd,var(--gift-ribbon),#fff0bd);
+}
+.day .gift-bow{
+  position:absolute;z-index:4;top:2px;left:50%;width:32px;height:17px;
+  transform:translateX(-50%);
+}
+.day .gift-bow:before,.day .gift-bow:after{
+  content:"";position:absolute;top:2px;width:13px;height:10px;
+  border:4px solid var(--gift-ribbon);border-radius:80% 80% 20% 80%;
+}
+.day .gift-bow:before{right:15px;transform:rotate(20deg)}
+.day .gift-bow:after{left:15px;transform:scaleX(-1) rotate(20deg)}
+.day .lock-mark{
+  position:absolute;right:10px;top:9px;width:11px;height:9px;
+  border:1.5px solid #9c1730;border-radius:2px;opacity:.9;
+}
+.day .lock-mark:before{
+  content:"";position:absolute;width:6px;height:6px;left:1px;top:-7px;
+  border:1.5px solid #9c1730;border-bottom:0;border-radius:6px 6px 0 0;
+}
+.day.locked .lock-mark{border-color:#80666a}
+.day.locked .lock-mark:before{border-color:#80666a}
+.day.opened:after{content:"✓";position:absolute;left:10px;top:7px;color:#26734b;font:bold 14px Arial}
+.day .num{margin-top:3px}
+
 .day .dayname{font:700 clamp(.62rem,1.8vw,.78rem) Arial,sans-serif;letter-spacing:.5px;text-align:center}
 .day .lock{position:absolute;right:11px;top:10px;font-size:13px}
 .day.locked{filter:saturate(.55);cursor:not-allowed;background:linear-gradient(145deg,#e6d8ca,#cbb8a8);color:#705c55}
 .day.locked .num{color:#80666a}
 .day.opened{background:linear-gradient(145deg,#fff4d9,#f8dca8)}
-.day.opened:after{content:"✓";position:absolute;left:11px;top:8px;color:#26734b;font:bold 14px Arial}
 .day.today{outline:3px solid #ffe6a0;outline-offset:3px;animation:today 1.7s infinite}
 @keyframes today{50%{box-shadow:0 7px 0 #5b0b1b,0 0 22px #ffe8a4}}
 .footer{text-align:center;color:#ffe9d5;padding:30px 8px 10px;font-size:14px;line-height:1.7}
@@ -59,7 +105,6 @@ h1{font-size:clamp(2.2rem,7vw,4.7rem);line-height:1.03;margin:12px 0;color:#fff4
 .modal-content{position:relative;z-index:1;clear:both}
 .modal-kicker{font:700 11px Arial,sans-serif;letter-spacing:3px;color:#a52a3b;text-transform:uppercase}
 .modal h2{font-size:clamp(1.7rem,5vw,2.5rem);color:#8f1025;margin:10px 0}
-.modal-emoji{font-size:48px;display:block;animation:bob 2s infinite}
 @keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
 .modal-copy{font-size:1.05rem;line-height:1.8;white-space:pre-line;margin:16px auto;max-width:510px}
 .highlight{color:#9b1a34;font-weight:bold}
@@ -293,7 +338,9 @@ function dibujarCalendario(){
     b.className="day"+(!allowed?" locked":"")+(opened?" opened":"");
     if(!MODO_PRUEBA && new Date().getFullYear()===ANIO_CALENDARIO && new Date().getMonth()===11 && new Date().getDate()===s.n)b.classList.add("today");
     b.disabled=!allowed;
-    b.innerHTML=`<span class="lock">${allowed?(opened?"💝":"✨"):"🔒"}</span><span class="num">${String(s.n).padStart(2,"0")}</span><span class="mini">${s.icon}</span><span class="dayname">${s.name}</span>`;
+    const palette = ["#d92748","#287b5c","#4776b8","#a34c9b","#d58b24","#238b91"];
+    const color = palette[(s.n-1)%palette.length];
+    b.innerHTML=`<span class="lock-mark" aria-hidden="true"></span><span class="num">${String(s.n).padStart(2,"0")}</span><span class="gift-cover" style="--gift-main:${color};--gift-light:${color}aa;--gift-ribbon:#f5cc70" aria-hidden="true"><span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-box"></span><span class="gift-band"></span></span>`;
     b.addEventListener("click",()=>abrirDia(s.n));
     calendar.appendChild(b);
   });
@@ -310,7 +357,7 @@ function abrirDia(n){
   currentDay=n;
   localStorage.setItem("adviento_abierto_"+n,"si");
   const audioPath=AUDIOS_VOZ[n];
-  modalContent.innerHTML=`<div class="modal-kicker">Día ${String(n).padStart(2,"0")} · Diciembre</div><span class="modal-emoji">${s.icon}</span><h2>${s.title}</h2><div class="modal-copy">${escapeHtml(s.text)}</div><div id="activity"></div>${audioPath?voicePlayer(audioPath):""}<div style="margin-top:18px"><button class="action-btn" onclick="closeModal()">Guardar este momento ❤️</button></div>`;
+  modalContent.innerHTML=`<div class="modal-kicker">Día ${String(n).padStart(2,"0")} · Diciembre</div><h2>${s.title}</h2><div class="modal-copy">${escapeHtml(s.text)}</div><div id="activity"></div>${audioPath?voicePlayer(audioPath):""}<div style="margin-top:18px"><button class="action-btn" onclick="closeModal()">Guardar este momento ❤️</button></div>`;
   modal.classList.add("show");
   document.body.style.overflow="hidden";
   prepararActividad(s);
